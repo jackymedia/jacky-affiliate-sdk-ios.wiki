@@ -1,15 +1,41 @@
-# Getting started
-
 ## Integrate the SDK
 
 ### CocoaPods
 The recommended way to install the Jacky Affiliates SDK is to use [CocoaPods](http://www.cocoapods.org). Just add the `jacky-affiliates-sdk` pod to your `Podfile`, run `pod install` and you're ready to go:
 
 ```
-pod "JackyAffiliatesSDK" 
+pod "JackyAffiliateSDK" 
 ```
 
 ### Manual
 
 Alternatively, if you don't want to use CocoaPods, you can install the SDK manually. To make the integration easier for you, we provide a framework package rather than a plain static library with separate headers.
+
+
+#### Step 1: Download
+Download the SDK archive from **TODO** and unzip it to an arbitrary location.
+
+#### Step 2: Add Jacky framework to project
+Open the folder that was unzipped and drag and drop the `JackyAffiliateSDK.framework` folder into the "Frameworks" group in your Xcode project (or somewhere else, if you want).
+![](images/framework_installation_1_drag_drop.png)
+
+The "add files" dialog opens. Make sure to check "Copy items into destination group's folder (if needed)" to make sure the files end up in your project (rather than being referenced from your unzip location).
+
+![](images/framework_installation_2_add_dialog.png)
+
+
+#### Step 3: Link with system frameworks
+The Jacky Affiliate SDK needs your project to be linked with some system frameworks.
+
+Select your project in the project navigator on the left, then select your app's target and select the "Build Phases" tab. Open the "Link Binary With Libraries" section and click **+** to add additional frameworks.
+
+![](images/framework_installation_3_target_build_phases.png)
+
+Find the **AdSupport** framework and add it. Repeat the process for the **StoreKit**, **QuartzCore** and **CoreGraphics** frameworks (if not already in the list).
+
+![](images/framework_installation_4_ad_support.png)
+
+Finally, make sure that the **AdSupport** and **StoreKit** frameworks are marked as "optional".
+
+![](images/framework_installation_5_optional_frameworks.png)
 
