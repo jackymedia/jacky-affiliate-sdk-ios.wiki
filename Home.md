@@ -77,8 +77,13 @@ You can toggle test mode via the `testModeEnabled` property on `JKYAffiliateMana
 
 
 ```objc
-    [JKYAffiliateManager sharedManager].testModeEnabled = YES;
+[JKYAffiliateManager sharedManager].testModeEnabled = YES;
 ```
 
 By default, test mode is **disabled**.
+
+
+## Further information
+
+Of course, we also have a [**full API documentation**](http://jackymedia.github.io/jacky-affiliate-sdk-ios/).
 
