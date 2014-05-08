@@ -3,7 +3,7 @@
 ### CocoaPods
 The recommended way to install the Jacky Affiliates SDK is to use [CocoaPods](http://www.cocoapods.org). Just add the `JackyAffiliateSDK` pod to your `Podfile`:
 
-```
+```ruby
 pod "JackyAffiliateSDK" 
 ```
 
@@ -50,7 +50,7 @@ Finally, make sure that the **AdSupport** and **StoreKit** frameworks are marked
 
 To get started, your app needs to identify itself. To do this, open your `AppDelegate.m` file, import the SDK's main header file and call `[JKYAffiliateManager startWithAPIKey:andAPISecret:]` in `application:didFinishLaunchingWithOptions:`:
 
-```
+```objc
 #import <JackyAffiliateSDK/JackyAffiliateSDK.h>
 
 ...
