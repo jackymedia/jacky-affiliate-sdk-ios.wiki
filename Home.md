@@ -44,3 +44,28 @@ Finally, make sure that the **AdSupport** and **StoreKit** frameworks are marked
 
 ![Make framework optional](wiki/images/framework_installation_5_optional_frameworks.png)
 
+
+
+## Integration
+
+To get started, your app needs to identify itself. To do this, open your `AppDelegate.m` file, import the SDK's main header file and call `[JKYAffiliateManager startWithAPIKey:andAPISecret:]` in `application:didFinishLaunchingWithOptions:`:
+
+```
+#import <JackyAffiliateSDK/JackyAffiliateSDK.h>
+
+...
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+    // ...
+    
+    [[JKYAffiliateManager sharedManager] startWithAPIKey:@"<YOUR API KEY>"
+                                            andAPISecret:@"<YOUR API SECRET>"];
+
+    // ...
+}
+```
+
+You can obtain your API key and secret from the [Jacky Affiliate Dashboard](http://www.example.com) **TODO**.
+
+
