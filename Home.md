@@ -69,3 +69,16 @@ To get started, your app needs to identify itself. To do this, open your `AppDel
 You can obtain your API key and secret from the [Jacky Affiliate Dashboard](http://www.example.com) **TODO**.
 
 
+## Test mode
+
+To make initial testing easier for you, we provide a **test mode**, which allows you to test all features of the SDK without further configuration in the Jacky Affiliate Dashboard. When test mode is active, the SDK shows only demo ads.
+
+You can toggle test mode via the `testModeEnabled` property on `JKYAffiliateManager`:
+
+
+```objc
+    [JKYAffiliateManager sharedManager].testModeEnabled = YES;
+```
+
+By default, test mode is **disabled**.
+
