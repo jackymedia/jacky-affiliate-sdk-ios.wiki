@@ -12,7 +12,7 @@ Now run `pod install` and you're ready to go.
 
 ### Manual
 
-Alternatively, if you don't want to use CocoaPods, you can install the SDK manually. To make the integration easier for you, we provide a framework package rather than a plain static library with separate headers.
+Alternatively, if you don't want to (or can't) use CocoaPods, you can install the SDK manually. To make the integration easier for you, we provide a framework package rather than a plain static library with separate headers.
 
 
 #### Step 1: Download
@@ -40,7 +40,7 @@ Find the **AdSupport** framework and add it. Repeat the process for the **StoreK
 
 ![Add system framework](wiki/images/framework_installation_4_ad_support.png)
 
-Finally, make sure that the **AdSupport** and **StoreKit** frameworks are marked as "optional".
+Finally, make sure that the **AdSupport** and **StoreKit** frameworks are marked as "optional" to ensure compatibility with iOS versions before iOS6.
 
 ![Make framework optional](wiki/images/framework_installation_5_optional_frameworks.png)
 
@@ -85,5 +85,5 @@ By default, test mode is **disabled**.
 
 ## Further information
 
-Of course, we also have a [**full API documentation**](http://jackymedia.github.io/jacky-affiliate-sdk-ios/).
+Of course, we also have a [**full API reference**](http://jackymedia.github.io/jacky-affiliate-sdk-ios/).
 
