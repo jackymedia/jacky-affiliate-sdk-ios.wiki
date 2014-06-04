@@ -129,7 +129,7 @@ appearance.animation = JKYInterstitialAnimationPerspective;
 [[JKYAffiliateManager sharedManager] setDefaultInterstitialAppearance:appearance];
 ```
 
-This will cause all interstitials to look like this:
+This will cause all interstitials to fly in with a fancy 3D effect and to look like this:
 
 ![Default interstitial style](wiki/images/interstitial_custom_appearance.png)
 
@@ -180,7 +180,41 @@ Also, please note that you can only have one cached interstitial at a time. Call
 
 ## Other helpful methods
 
+### Control in-app AppStore screens
 
+When the user taps on an ad that represents another iOS app, the Jacky SDK tries to show the corresponding AppStore page inside the affiliate app via a modal  [`SKStoreProductViewController`](https://developer.apple.com/library/ios/documentation/StoreKit/Reference/SKITunesProductViewController_Ref/SKStoreProductViewController.html), rather than switching to the iOS AppStore app. This has the advantage that your users won't need to leave your app and thus there is no risk that they won't return. However, if for some reason you prefer to open such links externally, you can disable the default behavior:
+
+```objc
+[JKYAffiliateManager sharedManager].allowInAppAppStoreScreen = NO;    // default is YES
+```
+
+
+### Cancel asynchronous loading
+
+Both, preloading and showing interstitials are potentially asynchronous operations, since they involve networking. Thus, the Jacky SDK provides a way to cancel any pending loading operation:
+
+```objc
+[[JKYAffiliateManager sharedManager] cancelLoadingInterstitial];
+```
+
+For example, this might be useful if you called `showInterstitialWithCompletionBlock:` (without prior preloading), but then, while the loading is done in the background, the user navigates to another screen where showing an interstitial won't be appropriate anymore.
+
+**Important:** Please only cancel loading if absolutely necessary to not cause unnecessary (mobile) traffic for your users!
+
+
+### Query general ability to show interstitials
+
+There are some preconditions for showing interstitials. These include things like the device (currently, only iPhone/iPod touch is supported), the iOS version (iOS6+ required) and whether everything has been initialized properly (especially the API key and secret). If you need to, you can always check if these preconditions are fulfilled:
+
+```objc
+if([[JKYAffiliateManager sharedManager] canShowInterstitials]) {
+	// ...
+}
+```
+
+**Important:** This method only checks the **general** ability to show interstitials, but does not tell anything about
+the **specific** availability of ads. Thus, even if this method returns `YES`, it might very well happen that there is no
+suitable ad available, and thus `showInterstitialWithCompletionBlock:` returns an error.
 
 
 ## Further information
