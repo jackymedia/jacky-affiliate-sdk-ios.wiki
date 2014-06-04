@@ -152,6 +152,31 @@ Properties that you don't explicitly specify will fallback to their defaults. Fo
 
 ## Improve the user experience - preloading
 
+Since interstitials have to be loaded via the Internet, there is always a delay between calling `showInterstitialWithCompletionBlock:` and the interstitial appearing on the screen. Depending on the user's internet connection, this can be very fast, or take several seconds (or fail completely). To prevent users from having to wait for interstitials (and to make the process more predictable for you), Jacky provides a way to *preload* interstitials:
+
+```objc
+[[JKYAffiliateManager sharedManager] preloadInterstitialWithCompletionBlock:^(NSError *error) {
+    // ...
+}];
+```
+
+The (optional) completion block will be called if preloading has either succeeded (in that case the `error` parameter is `nil`), or if an error has occurred. Alternatively, you can always check if there is a preloaded interstitial available via the `hasPreloadedInterstitial` method:
+
+```objc
+if([[JKYAffiliateManager sharedManager] hasPreloadedInterstitial]) {
+	// do something (e.g. show the interstitial)
+}
+```
+
+Once preloaded, calling `showInterstitialWithCompletionBlock:` will immediately show the interstitial without any waiting time involved.
+
+#### Important:
+To not cause unnecessary (mobile) traffic for your users, you should only preload an interstitial
+if you know that you will show it shortly after! Moreover, **preloaded interstitials will expire** after some time (the exact
+time should be considered an implementation detail, but expect "a few minutes").
+
+Also, please note that you can only have one cached interstitial at a time. Calling `preloadInterstitialWithCompletionBlock:` if there already is a preloaded interstitial won't have any effect.
+
 
 ## Other helpful methods
 
