@@ -83,6 +83,81 @@ You can toggle test mode via the `testModeEnabled` property on `JKYAffiliateMana
 By default, test mode is **disabled**.
 
 
+## Showing interstitials
+
+Once initialized with your API key and secret, showing interstitials is as easy as:
+
+```objc
+[[JKYAffiliateManager sharedManager] showInterstitialWithCompletionBlock:nil];
+```
+
+This will show a fullscreen interstitial with the default style:
+
+![Default interstitial style](wiki/images/interstitial_default_appearance.png)
+
+
+If you are interested in the outcome of showing the interstitial (that is, if it succeeded or not; when the user dismissed it), you can pass a completion block:
+
+```objc
+[[JKYAffiliateManager sharedManager] showInterstitialWithCompletionBlock:^(NSError *error) {
+    if(nil == error) {
+        // everything went fine
+    }
+    else {
+        // there was some issue
+    }
+}];
+```
+
+You can expect the completion block to always be called: Either after the user has dismissed the interstitial; or if an error occurred (in that case, the block's `error` argument will contain an `NSError` object describing the issue).
+
+
+
+## Customize interstitial appearance
+
+If you want, you can customize certain aspects of the interstitial appearance, like the border color, border width, background color, close button colors and the kind of animation used when presenting/dismissing the interstitial. Interstitial appearances are represented by instances of `JKYInterstitialAppearance` and can be configured globally, as well as overridden for individual interstitials.
+
+To configure a custom appearance globally, set the `defaultInterstitialAppearance` property on the `JKYAffiliateManager`:
+
+```objc
+JKYInterstitialAppearance *appearance = [JKYInterstitialAppearance appearance];
+appearance.borderColor = [UIColor grayColor];
+appearance.borderWidth = 10.0f;
+appearance.backgroundColor = [[UIColor lightGrayColor] colorWithAlphaComponent:0.8];
+appearance.closeButtonCircleFillColor = [UIColor darkGrayColor];
+appearance.animation = JKYInterstitialAnimationPerspective;
+[[JKYAffiliateManager sharedManager] setDefaultInterstitialAppearance:appearance];
+```
+
+This will cause all interstitials to look like this:
+
+![Default interstitial style](wiki/images/interstitial_custom_appearance.png)
+
+You can also specify a custom appearance individually when presenting an interstitial:
+
+```objc
+JKYInterstitialAppearance *appearance = [JKYInterstitialAppearance appearance];
+appearance.borderWidth = 2.0f;
+appearance.animation = JKYInterstitialAnimationSlide;
+[[JKYAffiliateManager sharedManager] showInterstitialWithAppearance:appearance completionBlock:nil];
+```
+
+
+Properties that you don't explicitly specify will fallback to their defaults. For a detailed list of all possible customizations (and their default values), please consult the [`JKYInterstitialAppearance` API reference](http://jackymedia.github.io/jacky-affiliate-sdk-ios/Classes/JKYInterstitialAppearance.html).
+
+
+**Important: Please use custom appearances carefully. They are meant to improve the visual integration of interstitials into your app design, rather than to excessively style them.**
+
+
+
+## Improve the user experience - preloading
+
+
+## Other helpful methods
+
+
+
+
 ## Further information
 
 Of course, we also have a [**full API reference**](http://jackymedia.github.io/jacky-affiliate-sdk-ios/).
