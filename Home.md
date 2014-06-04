@@ -1,3 +1,16 @@
+## Table of Contents
+
+* [Install the SDK](#install)
+* [Integrate into your project](#integration)
+* [Test mode](#testmode)
+* [Showing interstitials](#show_interstitials)
+* [Customizing interstitial appearance](#customize_appearance)
+* [Preloading interstitials](#preloading)
+* [Other helpful methods](#misc)
+* [Further information](#further_information)
+
+
+<a name="install"></a>
 ## Install the SDK
 
 ### CocoaPods
@@ -45,7 +58,7 @@ Finally, make sure that the **AdSupport** and **StoreKit** frameworks are marked
 ![Make framework optional](wiki/images/framework_installation_5_optional_frameworks.png)
 
 
-
+<a name="integration"></a>
 ## Integration
 
 To get started, your app needs to identify itself. To do this, open your `AppDelegate.m` file, import the SDK's main header file and call `[JKYAffiliateManager startWithAPIKey:andAPISecret:]` in `application:didFinishLaunchingWithOptions:`:
@@ -69,6 +82,7 @@ To get started, your app needs to identify itself. To do this, open your `AppDel
 You can obtain your API key and secret from the [Jacky Affiliate Dashboard](http://www.example.com) **TODO**.
 
 
+<a name="testmode"></a>
 ## Test mode
 
 To make initial testing easier for you, we provide a **test mode**, which allows you to test all features of the SDK without further configuration in the Jacky Affiliate Dashboard. When test mode is active, the SDK shows only demo ads.
@@ -83,6 +97,7 @@ You can toggle test mode via the `testModeEnabled` property on `JKYAffiliateMana
 By default, test mode is **disabled**.
 
 
+<a name="show_interstitials"></a>
 ## Showing interstitials
 
 Once initialized with your API key and secret, showing interstitials is as easy as:
@@ -112,7 +127,7 @@ If you are interested in the outcome of showing the interstitial (that is, if it
 You can expect the completion block to always be called: Either after the user has dismissed the interstitial; or if an error occurred (in that case, the block's `error` argument will contain an `NSError` object describing the issue).
 
 
-
+<a name="customize_appearance"></a>
 ## Customize interstitial appearance
 
 If you want, you can customize certain aspects of the interstitial appearance, like the border color, border width, background color, close button colors and the kind of animation used when presenting/dismissing the interstitial. Interstitial appearances are represented by instances of `JKYInterstitialAppearance` and can be configured globally, as well as overridden for individual interstitials.
@@ -150,6 +165,7 @@ Properties that you don't explicitly specify will fallback to their defaults. Fo
 
 
 
+<a name="preloading"></a>
 ## Improve the user experience - preloading
 
 Since interstitials have to be loaded via the Internet, there is always a delay between calling `showInterstitialWithCompletionBlock:` and the interstitial appearing on the screen. Depending on the user's internet connection, this can be very fast, or take several seconds (or fail completely). To prevent users from having to wait for interstitials (and to make the process more predictable for you), Jacky provides a way to *preload* interstitials:
@@ -178,6 +194,7 @@ time should be considered an implementation detail, but expect "a few minutes").
 Also, please note that you can only have one cached interstitial at a time. Calling `preloadInterstitialWithCompletionBlock:` if there already is a preloaded interstitial won't have any effect.
 
 
+<a name="misc"></a>
 ## Other helpful methods
 
 ### Control in-app AppStore screens
@@ -217,6 +234,7 @@ the **specific** availability of ads. Thus, even if this method returns `YES`, i
 suitable ad available, and thus `showInterstitialWithCompletionBlock:` returns an error.
 
 
+<a name="further_information"></a>
 ## Further information
 
 Of course, we also have a [**full API reference**](http://jackymedia.github.io/jacky-affiliate-sdk-ios/).
