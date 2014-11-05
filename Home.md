@@ -29,7 +29,7 @@ Alternatively, if you don't want to (or can't) use CocoaPods, you can install th
 
 
 #### Step 1: Download
-Download the SDK archive from **TODO** and unzip it to an arbitrary location.
+Download the latest [SDK archive ZIP](https://github.com/jackymedia/jacky-affiliate-sdk-ios/archive/0.9.zip) and unzip it to an arbitrary location.
 
 #### Step 2: Add Jacky Affiliate framework to project
 Open the folder that was unzipped and drag and drop the `JackyAffiliateSDK.framework` folder into the "Frameworks" group in your Xcode project (or somewhere else, if you want).
