@@ -36,7 +36,7 @@ Download the latest [SDK archive ZIP](https://github.com/jackymedia/jacky-affili
 #### Step 2: Add Jacky Affiliate framework to project
 Open the folder that was unzipped and drag and drop the `JackyAffiliateSDK.framework` folder into the "Frameworks" group in your Xcode project (or somewhere else, if you want).
 
-![Drag framework](wiki/images/framework_installation_1_drag_drop.png)
+![Drag framework](images/framework_installation_1_drag_drop.png)
 
 The "add files" dialog opens. Make sure to check "Copy items into destination group's folder (if needed)" to make sure the files end up in your project (rather than being referenced from your unzip location).
 
