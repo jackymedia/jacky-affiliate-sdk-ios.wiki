@@ -40,7 +40,7 @@ Open the folder that was unzipped and drag and drop the `JackyAffiliateSDK.frame
 
 The "add files" dialog opens. Make sure to check "Copy items into destination group's folder (if needed)" to make sure the files end up in your project (rather than being referenced from your unzip location).
 
-![Add dialog](wiki/images/framework_installation_2_add_dialog.png)
+![Add dialog](images/framework_installation_2_add_dialog.png)
 
 
 #### Step 3: Link with system frameworks
@@ -48,16 +48,16 @@ The Jacky Affiliate SDK needs your project to be linked with some system framewo
 
 Select your project in the project navigator on the left, then select your app's target and select the "Build Phases" tab. Open the "Link Binary With Libraries" section and click **+** to add additional frameworks.
 
-![Build phases](wiki/images/framework_installation_3_target_build_phases.png)
+![Build phases](images/framework_installation_3_target_build_phases.png)
 
 
 Find the **AdSupport** framework and add it. Repeat the process for the **StoreKit**, **QuartzCore**, **CoreGraphics**, **SystemConfiguration** and **libz.tbd** (or libz.dylib, depending on your Xcode version) frameworks (if not already in the list).
 
-![Add system framework](wiki/images/framework_installation_4_ad_support.png)
+![Add system framework](images/framework_installation_4_ad_support.png)
 
 Finally, make sure that the **AdSupport** and **StoreKit** frameworks are marked as "optional" to ensure compatibility with iOS versions before iOS6.
 
-![Make framework optional](wiki/images/framework_installation_5_optional_frameworks.png)
+![Make framework optional](images/framework_installation_5_optional_frameworks.png)
 
 
 #### Step 4: Build Settings
@@ -181,7 +181,7 @@ In the most simple case, this is as easy as:
 This will show an interstitial with the default style:
 
 **FIXME**
-![Default interstitial style](wiki/images/interstitial_default_appearance.png)
+![Default interstitial style](images/interstitial_default_appearance.png)
 
 
 or
@@ -193,7 +193,7 @@ or
 which will show an overlay with the default style:
 
 **FIXME**
-![Default overlay style](wiki/images/interstitial_default_appearance.png)
+![Default overlay style](images/interstitial_default_appearance.png)
 
 
 
@@ -231,7 +231,7 @@ appearance.animation = JKYAFModalAdAnimationPerspective;
 This will cause all interstitials to fly in with a fancy 3D effect and to look like this:
 
 **FIXME**
-![Default interstitial style](wiki/images/interstitial_custom_appearance.png)
+![Default interstitial style](images/interstitial_custom_appearance.png)
 
 You can also specify a custom appearance individually when presenting a modal advertisement (example for overlays):
 
